@@ -1,0 +1,24 @@
+spark:
+  master: "local[*]"
+  app_ingestion: "RFM-Ingestion-Case3"
+  app_transform: "RFM-Transform-Case3"
+  jars: "/opt/airflow/jars/postgresql-42.7.3.jar"
+  hive_metastore_uri: "thrift://hive-metastore:9083"
+  warehouse_dir: "hdfs://namenode:9000/user/hive/warehouse"
+
+postgres:
+  jdbc_url: "jdbc:postgresql://adventureworks-postgres:5432/postgres"
+  user: "postgres"
+  password: "My_password1"
+  driver: "org.postgresql.Driver"
+
+hdfs:
+  base: "hdfs://namenode:9000/datalake/raw"
+
+hive:
+  source_db: "adventureworks"
+  curated_db: "adventureworks_curated"
+  fact_table: "fact_customer_rfm"
+
+rfm:
+  reference_date: "2014-07-31"
